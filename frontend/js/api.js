@@ -3,7 +3,7 @@
    --------------------------- */
 (function (global) {
   const TOKEN_KEY = "scheduleGenius_access_token_v1";
-  const configuredBaseUrl = global.SCHEDULE_GENIUS_API_BASE_URL || "http://127.0.0.1:5000";
+  const configuredBaseUrl = global.SCHEDULE_GENIUS_API_BASE_URL || "https://schedule-genius-ai.onrender.com";
   const API_BASE_URL = configuredBaseUrl.replace(/\/+$/, "");
   let expiredEventSent = false;
 
