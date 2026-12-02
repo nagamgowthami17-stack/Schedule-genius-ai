@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScheduleGeniusAI — AI-Powered Smart Scheduling for Students</title>
+  <meta
+    name="description"
+    content="ScheduleGeniusAI is an AI-powered smart scheduling and time management system that helps students plan smarter, study better, and achieve more."
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" aria-label="ScheduleGeniusAI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="4"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="M9 15l2 2 4-4"></path>
+          </svg>
+        </span>
+        <span class="brand-text">ScheduleGeniusAI</span>
+        <span class="ai-badge">AI</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost" id="loginBtn">Login</button>
+        <a href="#get-started" class="btn btn-primary">Get Started</a>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-toggle"
+        id="mobileToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#features" class="mobile-nav-link">Features</a>
+        <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+      </nav>
+      <div class="mobile-nav-actions">
+        <button type="button" class="btn btn-outline btn-block" id="mobileLoginBtn">Login</button>
+        <a href="#get-started" class="btn btn-primary btn-block mobile-cta-link">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-bg-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            AI-Powered Student Time Management
+          </div>
+          <h1 class="hero-title">
+            Plan Smarter.<br />
+            <span class="text-gradient">Study Better.</span><br />
+            Achieve More.
+          </h1>
+          <p class="hero-description">
+            Your AI-powered study companion that creates personalized schedules,
+            prioritizes academic tasks and helps you manage your time effectively.
+          </p>
+          <div class="hero-actions">
+            <a href="#get-started" class="btn btn-primary btn-lg">
+              Create My Schedule
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#features" class="btn btn-outline btn-lg">Explore Features</a>
+          </div>
+          <div class="hero-highlights">
+            <div class="highlight-item">
+              <span class="highlight-check" aria-hidden="true">✓</span>
+              <span>Personalized daily blocks</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-check" aria-hidden="true">✓</span>
+              <span>Deadline-aware priorities</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-check" aria-hidden="true">✓</span>
+              <span>Adaptive rescheduling</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Study Planner Dashboard Preview -->
+        <div class="hero-preview" id="dashboardPreview">
+          <div class="dashboard-card">
+            <div class="dashboard-topbar">
+              <div class="window-controls" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-amber"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="dashboard-label">Study Planner Preview</div>
+              <span class="ai-status-pill">AI Optimized</span>
+            </div>
+
+            <div class="dashboard-body">
+              <div class="dashboard-header-row">
+                <div>
+                  <h2 class="dashboard-greeting">Weekly Study Plan</h2>
+                  <p class="dashboard-subtext" id="previewDayLabel">Monday &middot; 4 study blocks</p>
+                </div>
+                <div class="day-switcher" role="tablist" aria-label="Preview day selector">
+                  <button type="button" class="day-tab active" data-day="mon" role="tab" aria-selected="true">Mon</button>
+                  <button type="button" class="day-tab" data-day="tue" role="tab" aria-selected="false">Tue</button>
+                  <button type="button" class="day-tab" data-day="wed" role="tab" aria-selected="false">Wed</button>
+                </div>
+              </div>
+
+              <!-- Progress Summary Bar -->
+              <div class="preview-progress-box">
+                <div class="progress-meta">
+                  <span class="progress-title">Daily Goal Progress</span>
+                  <span class="progress-value" id="previewProgressText">2 of 4 completed (50%)</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="previewProgressBarWrap">
+                  <div class="progress-fill" id="previewProgressBar" style="width: 50%;"></div>
+                </div>
+              </div>
+
+              <!-- Interactive Task Schedule List -->
+              <ul class="schedule-list" id="previewTaskList">
+                <!-- Populated & interactive via JS -->
+              </ul>
+
+              <!-- Mini Insight Footer -->
+              <div class="dashboard-footer-grid">
+                <div class="mini-stat-card">
+                  <span class="mini-stat-label">Focus Hours</span>
+                  <strong class="mini-stat-value" id="previewFocusHours">5.5 hrs</strong>
+                </div>
+                <div class="mini-stat-card">
+                  <span class="mini-stat-label">Next Deadline</span>
+                  <strong class="mini-stat-value text-blue" id="previewNextDeadline">Algorithms &middot; 2d</strong>
+                </div>
+                <div class="mini-stat-card">
+                  <span class="mini-stat-label">Study Streak</span>
+                  <strong class="mini-stat-value">7 days</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Core Capabilities</span>
+          <h2 class="section-title">Everything You Need to Master Your Semester</h2>
+          <p class="section-subtitle">
+            Designed around how students actually learn, balance deadlines, and stay consistent every week.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v4"></path>
+                <path d="M12 18v4"></path>
+                <path d="M4.93 4.93l2.83 2.83"></path>
+                <path d="M16.24 16.24l2.83 2.83"></path>
+                <path d="M2 12h4"></path>
+                <path d="M18 12h4"></path>
+                <path d="M4.93 19.07l2.83-2.83"></path>
+                <path d="M16.24 7.76l2.83-2.83"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">AI Smart Scheduling</h3>
+            <p class="feature-desc">
+              Automatically builds realistic daily study blocks tailored to your subjects, energy peaks, and free hours.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6h18"></path>
+                <path d="M7 12h10"></path>
+                <path d="M10 18h4"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Intelligent Task Prioritization</h3>
+            <p class="feature-desc">
+              Ranks assignments, exam prep, and readings by urgency, difficulty, and credit weight so you focus on what matters most.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15 14"></polyline>
+              </svg>
+            </div>
+            <h3 class="feature-title">Deadline Management</h3>
+            <p class="feature-desc">
+              Keep every quiz, lab submission, and project milestone visible with proactive reminders that prevent last-minute cramming.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Smart Rescheduling</h3>
+            <p class="feature-desc">
+              Missed a session or had an unexpected class change? Rebalance the rest of your week in one click without losing momentum.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <h3 class="feature-title">Progress Tracking</h3>
+            <p class="feature-desc">
+              Monitor completed tasks, weekly study hours, and subject coverage with clear visual indicators that keep you motivated.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <h3 class="feature-title">Weekly Calendar</h3>
+            <p class="feature-desc">
+              View lectures, study sessions, and personal breaks in one clean weekly layout built for stress-free planning.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Simple Workflow</span>
+          <h2 class="section-title">How ScheduleGeniusAI Works</h2>
+          <p class="section-subtitle">
+            Go from scattered to-do lists to a balanced academic schedule in three simple steps.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <h3 class="step-title">Add your subjects, tasks and available hours.</h3>
+            <p class="step-desc">
+              Enter your courses, upcoming assignments, exam dates, and the hours you have free for studying each day.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <h3 class="step-title">Let AI organize your study schedule.</h3>
+            <p class="step-desc">
+              Our scheduling engine prioritizes urgent work, distributes heavy topics across the week, and builds an achievable plan.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <h3 class="step-title">Follow your plan and track your progress.</h3>
+            <p class="step-desc">
+              Check off completed sessions, watch your goals fill up, and adapt smoothly whenever your academic week shifts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits / About Section -->
+    <section class="section section-alt" id="about">
+      <div class="container benefits-grid">
+        <div class="benefits-content">
+          <span class="section-eyebrow">Why Students Choose Us</span>
+          <h2 class="section-title text-left">Built to Improve Time Management &amp; Academic Clarity</h2>
+          <p class="benefits-lead">
+            Juggling lectures, assignments, labs, and exams shouldn't feel overwhelming.
+            ScheduleGeniusAI transforms unstructured academic workloads into calm, structured daily action.
+          </p>
+
+          <ul class="benefits-list">
+            <li class="benefit-item">
+              <div class="benefit-badge" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>Eliminate Last-Minute Cramming</h3>
+                <p>Break large projects and exam prep into manageable sessions spaced out well before due dates.</p>
+              </div>
+            </li>
+            <li class="benefit-item">
+              <div class="benefit-badge" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>Organize Every Academic Activity</h3>
+                <p>Keep coursework, revision, and personal downtime balanced in one unified schedule instead of scattered notes.</p>
+              </div>
+            </li>
+            <li class="benefit-item">
+              <div class="benefit-badge" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>Stay Consistent Without Burnout</h3>
+                <p>Smart workload pacing respects your daily capacity so you stay productive and motivated all semester long.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="benefits-visual">
+          <div class="impact-card">
+            <div class="impact-card-header">
+              <span class="impact-pill">Student Outcomes</span>
+              <h3>From Chaos to Clear Focus</h3>
+            </div>
+            <div class="impact-metrics">
+              <div class="impact-metric">
+                <span class="impact-value">100%</span>
+                <span class="impact-label">Visibility over weekly deadlines and study goals</span>
+              </div>
+              <div class="impact-metric">
+                <span class="impact-value">3 Steps</span>
+                <span class="impact-label">To turn raw syllabus tasks into a structured plan</span>
+              </div>
+              <div class="impact-metric">
+                <span class="impact-value">Adaptive</span>
+                <span class="impact-label">Reorganizes smoothly when unexpected changes happen</span>
+              </div>
+              <div class="impact-metric">
+                <span class="impact-value">Balanced</span>
+                <span class="impact-label">Protects rest and breaks alongside deep study time</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get Started Placeholder Section -->
+    <section class="section cta-section" id="get-started">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-content">
+            <span class="cta-eyebrow">Schedule Builder Workspace</span>
+            <h2 class="cta-title">Ready to Create Your Smart Study Schedule?</h2>
+            <p class="cta-desc">
+              The interactive AI schedule generator is being prepared for launch. Explore the live planner preview above or check back soon to connect your courses.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a href="#dashboardPreview" class="btn btn-white btn-lg" id="tryPreviewBtn">Try Interactive Preview</a>
+            <a href="#features" class="btn btn-outline-light btn-lg">Review Features</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="4"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <path d="M9 15l2 2 4-4"></path>
+            </svg>
+          </span>
+          <span class="brand-text">ScheduleGeniusAI</span>
+          <span class="ai-badge">AI</span>
+        </a>
+        <p class="footer-desc">
+          AI-Powered Smart Scheduling and Time Management System helping students organize coursework, meet deadlines, and study with confidence.
+        </p>
+      </div>
+
+      <div class="footer-links-group">
+        <h3 class="footer-heading">Navigation</h3>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#get-started">Get Started</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 ScheduleGeniusAI. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Login Preview Modal (Placeholder without backend auth) -->
+  <div class="modal-backdrop" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="ai-badge">Preview</span>
+          <h2 class="modal-title" id="loginModalTitle">Student Portal Coming Soon</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeLoginModal" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="modal-text">
+        Student authentication and personal schedule syncing will be enabled once the backend is connected. In the meantime, feel free to explore the homepage and interact with the study planner preview.
+      </p>
+      <div class="modal-actions">
+        <a href="#get-started" class="btn btn-primary" id="modalGetStartedBtn">Go to Get Started</a>
+        <button type="button" class="btn btn-outline" id="modalDismissBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

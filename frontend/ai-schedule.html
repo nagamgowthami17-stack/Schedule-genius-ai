@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Schedule Generator — ScheduleGeniusAI</title>
+  <meta
+    name="description"
+    content="Generate smart, personalized study schedules based on your subjects, tasks, and availability with ScheduleGeniusAI."
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dashboard-page">
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+  <div class="dashboard-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="dashboardSidebar" aria-label="Dashboard Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand" aria-label="ScheduleGeniusAI Home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="4"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <path d="M9 15l2 2 4-4"></path>
+            </svg>
+          </span>
+          <span class="brand-text">ScheduleGeniusAI</span>
+          <span class="ai-badge">AI</span>
+        </a>
+        <button
+          type="button"
+          class="sidebar-close-btn"
+          id="sidebarCloseBtn"
+          aria-label="Close sidebar"
+        >
+          &times;
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Dashboard Menu">
+        <a href="dashboard.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="subjects.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>My Subjects</span>
+        </a>
+
+        <a href="tasks.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 11 12 14 22 4"></polyline>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>My Tasks</span>
+        </a>
+
+        <a href="ai-schedule.html" class="sidebar-link active" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v4"></path>
+            <path d="M12 18v4"></path>
+            <path d="M4.93 4.93l2.83 2.83"></path>
+            <path d="M16.24 16.24l2.83 2.83"></path>
+            <path d="M2 12h4"></path>
+            <path d="M18 12h4"></path>
+          </svg>
+          <span>AI Schedule</span>
+        </a>
+
+        <a href="dashboard.html?view=calendar" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Calendar</span>
+        </a>
+
+        <a href="dashboard.html?view=progress" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Progress</span>
+        </a>
+
+        <a href="dashboard.html?view=settings" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.86 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-link sidebar-logout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="dashboard-workspace">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="topbar-menu-btn"
+            id="sidebarToggle"
+            aria-label="Open sidebar menu"
+            aria-expanded="false"
+            aria-controls="dashboardSidebar"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div>
+            <h1 class="topbar-title">AI Schedule Generator</h1>
+            <p class="topbar-subtitle">Rule-based smart scheduling powered by your subjects &amp; tasks</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-date" id="aiSchedDate"></span>
+          <span class="topbar-avatar" aria-label="Student profile">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+        </div>
+      </header>
+
+      <!-- Dashboard Main Content -->
+      <main class="dashboard-main" id="aiScheduleMain">
+        <!-- Toast Notification -->
+        <div class="dash-toast" id="aiSchedToast" role="status" aria-live="polite" hidden></div>
+
+        <!-- Empty State -->
+        <div class="ai-empty-state" id="aiEmptyState" hidden>
+          <div class="ai-empty-icon" aria-hidden="true">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <h2 class="ai-empty-title">No Subjects or Tasks Found</h2>
+          <p class="ai-empty-desc">
+            Add subjects and tasks first so the scheduler can build your personalized study timetable.
+          </p>
+          <div class="ai-empty-actions">
+            <a href="subjects.html" class="btn btn-primary">Add Subjects</a>
+            <a href="tasks.html" class="btn btn-outline">Add Tasks</a>
+          </div>
+        </div>
+
+        <!-- Schedule Content (hidden when empty) -->
+        <div id="aiScheduleContent">
+          <!-- Availability Settings -->
+          <section class="dash-card ai-avail-card">
+            <div class="dash-card-header">
+              <div>
+                <h2 class="dash-card-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px;">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  Availability Settings
+                </h2>
+                <p class="dash-card-subtitle">Set your study availability for the week</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline" id="aiAvailToggle" aria-expanded="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div class="ai-avail-body" id="aiAvailBody">
+              <form id="aiAvailForm" class="ai-avail-form" novalidate>
+                <!-- Available Days -->
+                <div class="form-group">
+                  <label class="form-label">Available Days</label>
+                  <div class="ai-day-grid">
+                    
+                    <label class="ai-day-chip"><input type="checkbox" name="availDay" value="Mon" checked /><span>Mon</span></label>
+                    <label class="ai-day-chip"><input type="checkbox" name="availDay" value="Tue" checked /><span>Tue</span></label>
+                    <label class="ai-day-chip"><input type="checkbox" name="availDay" value="Wed" checked /><span>Wed</span></label>
+                    <label class="ai-day-chip"><input type="checkbox" name="availDay" value="Thu" checked /><span>Thu</span></label>
+                    <label class="ai-day-chip"><input type="checkbox" name="availDay" value="Fri" checked /><span>Fri</span></label>
+                    <label class="ai-day-chip"><input type="checkbox" name="availDay" value="Sat" /><span>Sat</span></label>
+                    <label class="ai-day-chip"><input type="checkbox" name="availDay" value="Sun" /><span>Sun</span></label>
+                  </div>
+                </div>
+
+                <!-- Time & Duration Row -->
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="aiStartTime">Start Time</label>
+                    <input type="time" id="aiStartTime" class="form-input" value="09:00" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="aiEndTime">End Time</label>
+                    <input type="time" id="aiEndTime" class="form-input" value="20:00" />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="aiSessionDuration">Session Duration</label>
+                    <select id="aiSessionDuration" class="form-input">
+                      <option value="30">30 minutes</option>
+                      <option value="45">45 minutes</option>
+                      <option value="60" selected>1 hour</option>
+                      <option value="90">1.5 hours</option>
+                      <option value="120">2 hours</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="aiBreakDuration">Break Between Sessions</label>
+                    <select id="aiBreakDuration" class="form-input">
+                      <option value="5">5 minutes</option>
+                      <option value="10" selected>10 minutes</option>
+                      <option value="15">15 minutes</option>
+                      <option value="20">20 minutes</option>
+                      <option value="30">30 minutes</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="aiMaxHours">Max Daily Study Hours</label>
+                    <select id="aiMaxHours" class="form-input">
+                      <option value="2">2 hours</option>
+                      <option value="3">3 hours</option>
+                      <option value="4">4 hours</option>
+                      <option value="5">5 hours</option>
+                      <option value="6" selected>6 hours</option>
+                      <option value="8">8 hours</option>
+                      <option value="10">10 hours</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="display:flex;align-items:flex-end;">
+                    <p class="ai-avail-hint">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px;">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                      </svg>
+                      The scheduler distributes study hours across your available days.
+                    </p>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Action Buttons -->
+          <div class="ai-action-bar">
+            <button type="button" class="btn btn-primary btn-lg" id="aiGenerateBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v4"></path>
+                <path d="M12 18v4"></path>
+                <path d="M4.93 4.93l2.83 2.83"></path>
+                <path d="M16.24 16.24l2.83 2.83"></path>
+                <path d="M2 12h4"></path>
+                <path d="M18 12h4"></path>
+              </svg>
+              Generate Schedule
+            </button>
+            <button type="button" class="btn btn-outline" id="aiRegenerateBtn" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              Regenerate
+            </button>
+            <button type="button" class="btn btn-outline ai-btn-save" id="aiSaveBtn" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              Save Schedule
+            </button>
+            <button type="button" class="btn btn-outline ai-btn-clear" id="aiClearBtn" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+              Clear
+            </button>
+          </div>
+
+          <!-- Schedule Summary -->
+          <section id="aiSummarySection" hidden>
+            <div class="stats-grid ai-summary-grid">
+              <div class="stat-card">
+                <div class="stat-card-top">
+                  <span class="stat-label">Total Hours</span>
+                  <span class="stat-icon stat-icon-blue">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  </span>
+                </div>
+                <p class="stat-value" id="aiStatHours">0</p>
+                <p class="stat-subtext">Scheduled this week</p>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-top">
+                  <span class="stat-label">Sessions</span>
+                  <span class="stat-icon stat-icon-cyan">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  </span>
+                </div>
+                <p class="stat-value" id="aiStatSessions">0</p>
+                <p class="stat-subtext">Study blocks created</p>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-top">
+                  <span class="stat-label">Tasks Scheduled</span>
+                  <span class="stat-icon stat-icon-green">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                  </span>
+                </div>
+                <p class="stat-value" id="aiStatScheduled">0</p>
+                <p class="stat-subtext">Tasks with sessions</p>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-top">
+                  <span class="stat-label">Unscheduled</span>
+                  <span class="stat-icon stat-icon-amber">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                  </span>
+                </div>
+                <p class="stat-value" id="aiStatUnscheduled">0</p>
+                <p class="stat-subtext">Could not fit in</p>
+              </div>
+            </div>
+
+            <!-- Daily Hours Summary -->
+            <div class="ai-daily-summary" id="aiDailySummary"></div>
+          </section>
+
+          <!-- Warnings -->
+          <div class="ai-warnings" id="aiWarnings" hidden></div>
+
+          <!-- Weekly Timetable -->
+          <section class="dash-card ai-timetable-card" id="aiTimetableSection" hidden>
+            <div class="dash-card-header">
+              <div>
+                <h2 class="dash-card-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px;">
+                    <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  Weekly Timetable
+                </h2>
+                <p class="dash-card-subtitle" id="aiTimetableWeek"></p>
+              </div>
+            </div>
+            <div class="ai-timetable-grid" id="aiTimetableGrid">
+              <!-- Rendered by JS -->
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

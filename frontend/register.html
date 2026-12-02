@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — ScheduleGeniusAI</title>
+  <meta
+    name="description"
+    content="Create your ScheduleGeniusAI student account to start organizing coursework, deadlines, and AI-powered study schedules."
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand" aria-label="ScheduleGeniusAI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="4"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="M9 15l2 2 4-4"></path>
+          </svg>
+        </span>
+        <span class="brand-text">ScheduleGeniusAI</span>
+        <span class="ai-badge">AI</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#features" class="nav-link">Features</a>
+        <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+        <a href="index.html#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="register.html" class="btn btn-primary" aria-current="page">Get Started</a>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-toggle"
+        id="mobileToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="index.html#features" class="mobile-nav-link">Features</a>
+        <a href="index.html#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="index.html#about" class="mobile-nav-link">About</a>
+      </nav>
+      <div class="mobile-nav-actions">
+        <a href="login.html" class="btn btn-outline btn-block">Login</a>
+        <a href="register.html" class="btn btn-primary btn-block" aria-current="page">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="hero-bg-glow" aria-hidden="true"></div>
+    <section class="auth-section">
+      <div class="container auth-grid">
+        <!-- Left Info Panel -->
+        <div class="auth-aside">
+          <a href="index.html" class="back-home-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Back to Homepage
+          </a>
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Free Student Onboarding
+          </div>
+          <h1 class="auth-heading">
+            Start Planning <span class="text-gradient">Your Semester</span> Today
+          </h1>
+          <p class="auth-lead">
+            Create your ScheduleGeniusAI account to organize subjects, prioritize assignments, and build stress-free study schedules.
+          </p>
+
+          <ul class="auth-benefits">
+            <li>
+              <span class="highlight-check" aria-hidden="true">&#10003;</span>
+              <span>Build a custom weekly schedule in minutes</span>
+            </li>
+            <li>
+              <span class="highlight-check" aria-hidden="true">&#10003;</span>
+              <span>Balance classes, revision, and personal breaks</span>
+            </li>
+            <li>
+              <span class="highlight-check" aria-hidden="true">&#10003;</span>
+              <span>Adaptive rescheduling when plans change</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Form Card -->
+        <div class="auth-card">
+          <div class="auth-card-header">
+            <h2 class="auth-card-title">Create your student account</h2>
+            <p class="auth-card-subtitle">Fill in your details below to get started.</p>
+          </div>
+
+          <div class="form-alert" id="registerAlert" role="status" aria-live="polite" hidden></div>
+
+          <form class="auth-form" id="registerForm" novalidate>
+            <div class="form-group">
+              <label for="registerName" class="form-label">Full name</label>
+              <input
+                type="text"
+                id="registerName"
+                name="fullName"
+                class="form-input"
+                placeholder="Alex Johnson"
+                autocomplete="name"
+                required
+              />
+              <p class="field-error" id="registerNameError" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="registerEmail" class="form-label">Email address</label>
+              <input
+                type="email"
+                id="registerEmail"
+                name="email"
+                class="form-input"
+                placeholder="student@university.edu"
+                autocomplete="email"
+                required
+              />
+              <p class="field-error" id="registerEmailError" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="registerPassword" class="form-label">Password</label>
+              <div class="password-field">
+                <input
+                  type="password"
+                  id="registerPassword"
+                  name="password"
+                  class="form-input has-toggle"
+                  placeholder="Create a strong password"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-target="registerPassword"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                  </svg>
+                </button>
+              </div>
+              <ul class="password-rules" id="passwordRules" aria-label="Password requirements">
+                <li class="password-rule" data-rule="length">At least 8 characters</li>
+                <li class="password-rule" data-rule="letter">Contains at least 1 letter</li>
+                <li class="password-rule" data-rule="number">Contains at least 1 number</li>
+              </ul>
+              <p class="field-error" id="registerPasswordError" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="registerConfirmPassword" class="form-label">Confirm password</label>
+              <div class="password-field">
+                <input
+                  type="password"
+                  id="registerConfirmPassword"
+                  name="confirmPassword"
+                  class="form-input has-toggle"
+                  placeholder="Re-enter your password"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-target="registerConfirmPassword"
+                  aria-label="Show confirm password"
+                  aria-pressed="false"
+                >
+                  <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                  </svg>
+                </button>
+              </div>
+              <p class="field-error" id="registerConfirmPasswordError" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Create Account</button>
+          </form>
+
+          <div class="auth-card-footer">
+            <p>
+              Already have an account?
+              <a href="login.html" class="form-text-link">Log in</a>
+            </p>
+            <p class="auth-home-return">
+              <a href="index.html" class="muted-link">Return to Homepage</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer auth-footer">
+    <div class="container footer-bottom auth-footer-bottom">
+      <p>&copy; 2026 ScheduleGeniusAI. All rights reserved.</p>
+      <div class="auth-footer-links">
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

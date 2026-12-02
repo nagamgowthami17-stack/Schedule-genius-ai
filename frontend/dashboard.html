@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — ScheduleGeniusAI</title>
+  <meta
+    name="description"
+    content="ScheduleGeniusAI Student Dashboard for managing subjects, study sessions, deadlines, and weekly academic progress."
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dashboard-page">
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+  <div class="dashboard-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="dashboardSidebar" aria-label="Dashboard Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand" aria-label="ScheduleGeniusAI Home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="4"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <path d="M9 15l2 2 4-4"></path>
+            </svg>
+          </span>
+          <span class="brand-text">ScheduleGeniusAI</span>
+          <span class="ai-badge">AI</span>
+        </a>
+        <button
+          type="button"
+          class="sidebar-close-btn"
+          id="sidebarCloseBtn"
+          aria-label="Close sidebar"
+        >
+          &times;
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Dashboard Menu">
+        <button type="button" class="sidebar-link active" data-view="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <a href="subjects.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>My Subjects</span>
+        </a>
+
+        <a href="tasks.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 11 12 14 22 4"></polyline>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>My Tasks</span>
+        </a>
+
+        <a href="ai-schedule.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v4"></path>
+            <path d="M12 18v4"></path>
+            <path d="M4.93 4.93l2.83 2.83"></path>
+            <path d="M16.24 16.24l2.83 2.83"></path>
+            <path d="M2 12h4"></path>
+            <path d="M18 12h4"></path>
+          </svg>
+          <span>AI Schedule</span>
+        </a>
+
+        <button type="button" class="sidebar-link" data-view="calendar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Calendar</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="progress">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Progress</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.86 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-link sidebar-logout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content Area -->
+    <div class="dashboard-workspace">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="topbar-menu-btn"
+            id="sidebarToggle"
+            aria-label="Open sidebar menu"
+            aria-expanded="false"
+            aria-controls="dashboardSidebar"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div>
+            <h1 class="topbar-welcome">Welcome back, Student!</h1>
+            <p class="topbar-date" id="dashboardCurrentDate">Loading date...</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-popover-wrap">
+            <button
+              type="button"
+              class="icon-btn"
+              id="notificationBtn"
+              aria-label="Notifications"
+              aria-expanded="false"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span class="notif-dot" id="notifDot" aria-hidden="true"></span>
+            </button>
+
+            <div class="topbar-dropdown" id="notificationMenu" hidden>
+              <div class="dropdown-header">
+                <strong>Notifications</strong>
+                <button type="button" class="form-text-link" id="markNotifReadBtn">Mark read</button>
+              </div>
+              <ul class="notif-list">
+                <li>
+                  <span class="notif-title">Algorithms Problem Set due in 2 days</span>
+                  <span class="notif-time">High priority &middot; Data Structures</span>
+                </li>
+                <li>
+                  <span class="notif-title">Today&rsquo;s 4 study blocks are AI-optimized</span>
+                  <span class="notif-time">Updated this morning</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="topbar-popover-wrap">
+            <button
+              type="button"
+              class="avatar-btn"
+              id="profileBtn"
+              aria-label="Student Profile"
+              aria-expanded="false"
+            >
+              <span class="avatar-circle">ST</span>
+              <span class="avatar-meta">
+                <span class="avatar-name">Student</span>
+                <span class="avatar-role">CS Undergraduate</span>
+              </span>
+            </button>
+
+            <div class="topbar-dropdown profile-dropdown" id="profileMenu" hidden>
+              <div class="dropdown-header">
+                <strong>Student Workspace</strong>
+                <span class="ai-badge">Demo</span>
+              </div>
+              <div class="profile-menu-links">
+                <button type="button" class="profile-menu-item" data-jump-view="settings">Account Settings</button>
+                <a href="index.html" class="profile-menu-item">Homepage</a>
+                <a href="login.html" class="profile-menu-item text-danger">Logout</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main View Container -->
+      <main class="dashboard-main">
+        <!-- Toast Banner for Feedback -->
+        <div class="dash-toast" id="dashboardToast" role="status" aria-live="polite" hidden></div>
+
+        <!-- VIEW: Dashboard Overview -->
+        <section class="dash-view active" id="view-overview">
+          <!-- Statistics Cards -->
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Total Subjects</span>
+                <span class="stat-icon stat-icon-blue" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-value" id="statTotalSubjects">5</div>
+              <p class="stat-subtext">Active semester courses</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Pending Tasks</span>
+                <span class="stat-icon stat-icon-amber" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polyline points="12 7 12 12 15 14"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-value" id="statPendingTasks">4</div>
+              <p class="stat-subtext" id="statPendingSub">2 today &middot; 2 upcoming</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Completed Tasks</span>
+                <span class="stat-icon stat-icon-green" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-value" id="statCompletedTasks">6</div>
+              <p class="stat-subtext" id="statCompletedSub">2 today &middot; 4 earlier this week</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Study Hours</span>
+                <span class="stat-icon stat-icon-cyan" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-value" id="statStudyHours">18.5 hrs</div>
+              <p class="stat-subtext">Logged this week</p>
+            </article>
+          </div>
+
+          <!-- Quick Actions Bar -->
+          <div class="dash-card quick-actions-card">
+            <div class="quick-actions-info">
+              <h2 class="dash-card-title">Quick Actions</h2>
+              <p class="dash-card-subtitle">Manage your subjects, study tasks, or let AI rebalance your week.</p>
+            </div>
+            <div class="quick-actions-buttons">
+              <button type="button" class="btn btn-outline" id="quickAddSubjectBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Add Subject
+              </button>
+              <button type="button" class="btn btn-outline" id="quickAddTaskBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Add Task
+              </button>
+              <button type="button" class="btn btn-primary" id="quickGenerateAiBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2v4"></path>
+                  <path d="M12 18v4"></path>
+                  <path d="M4.93 4.93l2.83 2.83"></path>
+                  <path d="M16.24 16.24l2.83 2.83"></path>
+                  <path d="M2 12h4"></path>
+                  <path d="M18 12h4"></path>
+                </svg>
+                Generate AI Schedule
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Two-Column Content Grid -->
+          <div class="dash-content-grid">
+            <!-- Today's Schedule -->
+            <section class="dash-card" aria-labelledby="todayScheduleHeading">
+              <div class="dash-card-header">
+                <div>
+                  <h2 class="dash-card-title" id="todayScheduleHeading">Today&rsquo;s Schedule</h2>
+                  <p class="dash-card-subtitle">Click a study session to mark it completed.</p>
+                </div>
+                <span class="ai-status-pill" id="todaySessionBadge">2 / 4 Done</span>
+              </div>
+
+              <div class="preview-progress-box">
+                <div class="progress-meta">
+                  <span class="progress-title">Today&rsquo;s Study Completion</span>
+                  <span class="progress-value" id="dashProgressText">50%</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="dashProgressWrap">
+                  <div class="progress-fill" id="dashProgressBar" style="width: 50%;"></div>
+                </div>
+              </div>
+
+              <ul class="session-list" id="todayScheduleList">
+                <!-- Populated by JS -->
+              </ul>
+            </section>
+
+            <!-- Upcoming Deadlines -->
+            <section class="dash-card" aria-labelledby="deadlinesHeading">
+              <div class="dash-card-header">
+                <div>
+                  <h2 class="dash-card-title" id="deadlinesHeading">Upcoming Deadlines</h2>
+                  <p class="dash-card-subtitle">Assignments and exams prioritized by due date.</p>
+                </div>
+                <a href="tasks.html" class="form-text-link">View all</a>
+              </div>
+
+              <ul class="deadline-list" id="upcomingDeadlinesList">
+                <!-- Populated by JS -->
+              </ul>
+            </section>
+          </div>
+
+          <!-- Weekly Progress Chart -->
+          <section class="dash-card weekly-card" aria-labelledby="weeklyProgressHeading">
+            <div class="dash-card-header">
+              <div>
+                <h2 class="dash-card-title" id="weeklyProgressHeading">Weekly Progress</h2>
+                <p class="dash-card-subtitle">Daily logged study hours compared against your 4.5 hr daily target.</p>
+              </div>
+              <div class="weekly-summary-pill">
+                Total: <strong id="weeklyChartTotal">18.5 hrs</strong>
+              </div>
+            </div>
+
+            <div class="weekly-chart" id="weeklyProgressChart" aria-label="Weekly study hours bar chart">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+        </section>
+
+        <!-- VIEW: My Subjects -->
+        <section class="dash-view" id="view-subjects" hidden>
+          <div class="dash-view-header">
+            <div>
+              <h2 class="dash-view-title">My Subjects</h2>
+              <p class="dash-card-subtitle">Enrolled courses currently tracked by ScheduleGeniusAI.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="subjectsViewAddBtn">+ Add Subject</button>
+          </div>
+          <div class="subjects-grid" id="subjectsListGrid"></div>
+        </section>
+
+        <!-- VIEW: My Tasks -->
+        <section class="dash-view" id="view-tasks" hidden>
+          <div class="dash-view-header">
+            <div>
+              <h2 class="dash-view-title">My Tasks</h2>
+              <p class="dash-card-subtitle">All scheduled study blocks and upcoming coursework tasks.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="tasksViewAddBtn">+ Add Task</button>
+          </div>
+          <div class="dash-card">
+            <ul class="session-list" id="allTasksList"></ul>
+          </div>
+        </section>
+
+        <!-- VIEW: AI Schedule -->
+        <section class="dash-view" id="view-ai-schedule" hidden>
+          <div class="dash-view-header">
+            <div>
+              <h2 class="dash-view-title">AI Schedule Optimizer</h2>
+              <p class="dash-card-subtitle">Preview how AI prioritizes your remaining tasks around deadlines and energy peaks.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="aiViewGenerateBtn">Regenerate Plan</button>
+          </div>
+          <div class="dash-card">
+            <div class="ai-plan-banner">
+              <span class="ai-badge">AI Preview</span>
+              <p>Based on your 5 active subjects and upcoming exam deadlines, AI recommends prioritizing <strong>Data Structures</strong> and <strong>Database Systems</strong> during high-focus morning and early afternoon slots.</p>
+            </div>
+            <ul class="session-list" id="aiPreviewScheduleList"></ul>
+          </div>
+        </section>
+
+        <!-- VIEW: Calendar -->
+        <section class="dash-view" id="view-calendar" hidden>
+          <div class="dash-view-header">
+            <div>
+              <h2 class="dash-view-title">Weekly Calendar</h2>
+              <p class="dash-card-subtitle">High-level snapshot of your weekly study blocks.</p>
+            </div>
+            <button type="button" class="btn btn-outline" data-jump-view="overview">Back to Dashboard</button>
+          </div>
+          <div class="calendar-week-grid" id="calendarWeekGrid"></div>
+        </section>
+
+        <!-- VIEW: Progress -->
+        <section class="dash-view" id="view-progress" hidden>
+          <div class="dash-view-header">
+            <div>
+              <h2 class="dash-view-title">Study Progress Insights</h2>
+              <p class="dash-card-subtitle">Consistent weekly breakdown across your active courses.</p>
+            </div>
+            <button type="button" class="btn btn-outline" data-jump-view="overview">Back to Dashboard</button>
+          </div>
+          <div class="dash-card">
+            <div class="progress-insights-grid" id="progressInsightsGrid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: Settings -->
+        <section class="dash-view" id="view-settings" hidden>
+          <div class="dash-view-header">
+            <div>
+              <h2 class="dash-view-title">Dashboard Settings</h2>
+              <p class="dash-card-subtitle">Customize your study preferences (frontend preview only).</p>
+            </div>
+            <button type="button" class="btn btn-outline" data-jump-view="overview">Back to Dashboard</button>
+          </div>
+          <div class="dash-card settings-card">
+            <div class="setting-row">
+              <div>
+                <h3>Daily Study Target</h3>
+                <p>Target hours used to measure your weekly progress bars.</p>
+              </div>
+              <span class="ai-status-pill">4.5 hrs / day</span>
+            </div>
+            <div class="setting-row">
+              <div>
+                <h3>Smart Rescheduling</h3>
+                <p>Automatically suggest replacement study slots for missed sessions.</p>
+              </div>
+              <label class="checkbox-label">
+                <input type="checkbox" class="checkbox-input" checked />
+                <span>Enabled</span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <div>
+                <h3>Deadline Reminders</h3>
+                <p>Highlight high-priority assignments 48 hours before due dates.</p>
+              </div>
+              <label class="checkbox-label">
+                <input type="checkbox" class="checkbox-input" checked />
+                <span>Enabled</span>
+              </label>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Quick Action Modal (Add Subject / Add Task / AI Schedule) -->
+  <div class="modal-backdrop" id="dashActionModal" hidden role="dialog" aria-modal="true" aria-labelledby="dashModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="ai-badge" id="dashModalBadge">Quick Action</span>
+          <h2 class="modal-title" id="dashModalTitle">Action</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeDashModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="dashModalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
