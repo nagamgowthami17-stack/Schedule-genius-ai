@@ -33,6 +33,13 @@ def create_app() -> Flask:
 
 
 app = create_app()
+@app.route("/", methods=["GET"])
+def home():
+    return jsonify({
+        "message": "Welcome to ScheduleGeniusAI!",
+        "status": "Backend is running successfully",
+        "health_check": "/api/health"
+    }), 200
 @app.route("/api/health", methods=["GET"])
 def health():
     return jsonify({
